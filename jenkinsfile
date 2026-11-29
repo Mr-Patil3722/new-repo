@@ -1,1 +1,48 @@
 //jenkins file for my sorce code management
+
+//pipeline for deplloy in apache httpd
+
+pipeline{
+           agent{
+		         label {
+				          label "built-in"
+				          customWorkspace "/mnt/projects"
+				       }
+				 
+				 }
+
+            stages {
+			         stage ('install httpd') {
+					       
+						                       stapes {
+											             sh "yum install httpd -y"
+													     
+												      }
+						   
+						                     }
+					stage ('start httpd') {
+					       
+						                       stapes {
+											             sh "service httpd start"
+													     
+												      }
+						   
+						                     }								 
+					stage ('deploy htmls') {
+					       
+						                       stapes {
+											             sh "cp -r index.html /var/www/html"
+													     sh "cp -r dev.html /var/www/html"
+														 sh "chmod -R 777 var/www/html"
+												      }
+						   
+						                     }											 
+					 
+			    
+			
+			       } 
+
+
+
+
+}
