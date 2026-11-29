@@ -14,7 +14,7 @@ pipeline{
             stages {
 			         stage ('install httpd') {
 					       
-						                       stapes {
+						                       steps {
 											             sh "yum install httpd -y"
 													     
 												      }
@@ -22,7 +22,7 @@ pipeline{
 						                     }
 					stage ('start httpd') {
 					       
-						                       stapes {
+						                       steps {
 											             sh "service httpd start"
 													     
 												      }
@@ -30,7 +30,7 @@ pipeline{
 						                     }								 
 					stage ('deploy htmls') {
 					       
-						                       stapes {
+						                       steps {
 											             sh "cp -r index.html /var/www/html"
 													     sh "cp -r dev.html /var/www/html"
 														 sh "chmod -R 777 var/www/html"
